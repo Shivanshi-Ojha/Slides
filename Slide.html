@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+
+    <style>
+        body {
+            background-color: gray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .arrow {
+            height: 80px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .left {
+            transform: rotate(180deg);
+        }
+
+        .frame {
+            width: 500px;
+            height: 500px;
+            overflow: hidden;
+            box-shadow: -10px 10px 10px black;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.8s ease;
+        }
+
+        .image {
+            width: 500px;
+            height: 500px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Left Arrow -->
+        <img src="arrrow.png" class="arrow left" alt="left">
+
+        <!-- Slider Frame -->
+        <div class="frame">
+            <div class="slider">
+                <img src="C:\Users\wi10\Downloads\image8.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image2.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image3.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image4.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image5.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image6.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image7.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image8.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image9.JPEG" class="image">
+                <img src="C:\Users\wi10\Downloads\image10.JPEG" class="image">
+            </div>
+        </div>
+
+        <!-- Right Arrow -->
+        <img src="arrrow.png" class="arrow right" alt="right">
+    </div>
+
+    <script>
+        const left = document.querySelector('.left');
+        const right = document.querySelector('.right');
+        const slider = document.querySelector('.slider');
+        const images = document.querySelectorAll('.image');
+
+        let slideIndex = 0;
+        const slideWidth = 500;
+        const totalSlides = images.length;
+
+        right.addEventListener('click', () => {
+            slideIndex++;
+            if (slideIndex >= totalSlides) {
+                slideIndex = 0;
+            }
+            slider.style.transform = `translateX(-${slideIndex * slideWidth}px)`;
+        });
+
+        left.addEventListener('click', () => {
+            slideIndex--;
+            if (slideIndex < 0) {
+                slideIndex = totalSlides - 1;
+            }
+            slider.style.transform = `translateX(-${slideIndex * slideWidth}px)`;
+        });
+    </script>
+
+</body>
+</html>
